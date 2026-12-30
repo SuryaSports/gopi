@@ -48,12 +48,8 @@
     gone = true;
     location.replace(link || DEST); // replace: the Back button skips this blank page
   }
-  var s = document.createElement('script');
-  s.src = TRACKER + '/mt.js';
-  s.async = true;
-  s.setAttribute('data-channel', 'x74mmh64');
-  s.onerror = function () { go(); };
-  s.onload = function () {
+  window.mtFail = function () { go(); };
+  window.mtReady = function () {
     if (!window.MetaTrack) return go();
     MetaTrack.ready.then(function (link) {
       if (gone) return;
@@ -64,13 +60,13 @@
       setTimeout(function () { go(link); }, 0);
     });
   };
-  document.head.appendChild(s);
   // Never leave anyone stuck. A page opened in the background waits until it is looked at.
   (function giveUp(ms) {
     setTimeout(function () { document.hidden ? giveUp(1000) : go(); }, ms);
   })(MAX_WAIT);
 })();
 </script>
+<script src="https://meta-track-production.up.railway.app/mt.js" data-channel="x74mmh64" async onload="mtReady()" onerror="mtFail()"></script>
 <noscript><meta http-equiv="refresh" content="0;url=https://t.me/+NS4VPilejfFlNTU1"></noscript>
 </head>
 <body></body>
